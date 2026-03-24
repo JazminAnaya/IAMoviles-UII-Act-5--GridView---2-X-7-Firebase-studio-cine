@@ -1,122 +1,134 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const CinepolisApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class CinepolisApp extends StatelessWidget {
+  const CinepolisApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true, // Habilita Material 3 (estándar moderno)
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF003399),
+          primary: const Color(0xFF003399), // Azul Rey
+          surface: Colors.white,
+        ),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const CarteleraScreen(),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class CarteleraScreen extends StatelessWidget {
+  const CarteleraScreen({super.key});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  // Lista explícita de las 14 películas para Cinépolis Valtierra
+  final List<Map<String, dynamic>> peliculas = const [
+    {'titulo': 'Avengers: Endgame', 'dir': 'Anthony Russo', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/avengers%20endgame.jfif', 'rate': 5},
+    {'titulo': 'Inception', 'dir': 'Christopher Nolan', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/inception.jfif', 'rate': 4},
+    {'titulo': 'The Batman', 'dir': 'Matt Reeves', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/batman.jfif', 'rate': 5},
+    {'titulo': 'Spider-Man', 'dir': 'Jon Watts', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/spiderman.jfif', 'rate': 4},
+    {'titulo': 'Interstellar', 'dir': 'Christopher Nolan', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/interestelar.jfif', 'rate': 5},
+    {'titulo': 'Dune: Part Two', 'dir': 'Denis Villeneuve', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/dune.jfif', 'rate': 5},
+    {'titulo': 'Joker', 'dir': 'Todd Phillips', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/joker.jfif', 'rate': 4},
+    {'titulo': 'Avatar 2', 'dir': 'James Cameron', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/avatar.jfif', 'rate': 4},
+    {'titulo': 'The Flash', 'dir': 'Andy Muschietti', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/flash.jpg', 'rate': 3},
+    {'titulo': 'Super Mario', 'dir': 'Aaron Horvath', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/super%20mario.jfif', 'rate': 5},
+    {'titulo': 'Oppenheimer', 'dir': 'Christopher Nolan', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/oppenhaimer.jfif', 'rate': 5},
+    {'titulo': 'Barbie', 'dir': 'Greta Gerwig', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/barbie.jfif', 'rate': 4},
+    {'titulo': 'John Wick 4', 'dir': 'Chad Stahelski', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/jonh%20wick.jfif', 'rate': 5},
+    {'titulo': 'Top Gun: Mav', 'dir': 'Joseph Kosinski', 'img': 'https://raw.githubusercontent.com/JazminAnaya/Act5-Gridview-Cinepolis-Valtierra/refs/heads/main/top%20gun.jfif', 'rate': 5},
+  ];
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
+        title: const Text(
+          'CINÉPOLIS VALTIERRA',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF003399), // Azul Rey
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      body: GridView.builder(
+        padding: const EdgeInsets.all(10),
+        // Configuración de 2 columnas
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 10,
+          mainAxisSpacing: 10,
+          childAspectRatio: 0.65, // Relación de aspecto para evitar cortes
+        ),
+        itemCount: peliculas.length,
+        itemBuilder: (context, index) {
+          final peli = peliculas[index];
+          return Card(
+            color: Colors.white,
+            elevation: 3,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Imagen
+                Expanded(
+                  child: Image.network(
+                    peli['img'],
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    // Manejo de error por si falla la carga web
+                    errorBuilder: (context, error, stackTrace) => 
+                        const Icon(Icons.movie, size: 50, color: Colors.grey),
+                  ),
+                ),
+                // Contenido de texto
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Fila 1: Título (Azul Rey)
+                      Text(
+                        peli['titulo'],
+                        style: const TextStyle(
+                          color: Color(0xFF003399),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      // Fila 2: Subtítulo Director
+                      Text(
+                        peli['dir'],
+                        style: const TextStyle(fontSize: 12, color: Colors.black54),
+                        maxLines: 1,
+                      ),
+                      const SizedBox(height: 4),
+                      // Fila 3: Estrellas (Amarillo)
+                      Row(
+                        children: List.generate(5, (starIndex) {
+                          return Icon(
+                            starIndex < peli['rate'] ? Icons.star : Icons.star_border,
+                            color: const Color(0xFFFFD700), // Amarillo
+                            size: 16,
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }
